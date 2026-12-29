@@ -20,6 +20,8 @@ dotnet add package Osc508
 
 The protocol is a draft, so expect breaking changes in 0.x releases.
 
+The [API documentation](https://osc508.github.io/libraries/dotnet/latest/) covers every type.
+
 ```csharp
 using Osc508;
 
