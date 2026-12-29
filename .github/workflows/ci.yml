@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+      - run: dotnet format --verify-no-changes
+      # Runs the tests on .NET 8 and on .NET 10.
+      - run: dotnet test
+      # What NuGet would publish has to build.
+      - run: dotnet pack src/Osc508
+  # The copy of the spec's shared examples has to be the current one.
+  examples:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: curl -fsSL --retry 5 https://raw.githubusercontent.com/osc508/spec/main/tests/replies.json | diff - tests/Osc508.Tests/replies.json
+      - run: curl -fsSL --retry 5 https://raw.githubusercontent.com/osc508/spec/main/tests/trees.json | diff - tests/Osc508.Tests/trees.json

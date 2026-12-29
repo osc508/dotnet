@@ -1,0 +1,38 @@
+# Publishes each GitHub release to https://www.nuget.org/packages/Osc508. NuGet
+# trusts this workflow, in the nuget environment, so there's no key to keep.
+name: Publish
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  nuget:
+    runs-on: ubuntu-latest
+    environment: nuget
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+      # The tag and the version in Osc508.csproj have to agree.
+      - run: test "v$(dotnet msbuild src/Osc508 -getProperty:Version)" = "$GITHUB_REF_NAME"
+      - run: dotnet test
+      - run: dotnet pack src/Osc508 -o artifacts
+      # Swaps GitHub's token for a NuGet key that lasts an hour.
+      - uses: NuGet/login@v1
+        id: login
+        with:
+          user: henrycatalinismith
+      # Sends the symbols next to it too.
+      - run: dotnet nuget push "artifacts/*.nupkg" --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json
+        env:
+          NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
