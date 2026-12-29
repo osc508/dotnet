@@ -11,7 +11,7 @@
     <Description>OSC 508 for .NET. Make terminal programs accessible.</Description>
     <PackageTags>accessibility;a11y;screen-reader;terminal;tui</PackageTags>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <PackageProjectUrl>https://osc508.github.io</PackageProjectUrl>
+    <PackageProjectUrl>https://osc508.github.io/libraries/dotnet/</PackageProjectUrl>
     <RepositoryUrl>https://github.com/osc508/dotnet</RepositoryUrl>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <IncludeSymbols>true</IncludeSymbols>
