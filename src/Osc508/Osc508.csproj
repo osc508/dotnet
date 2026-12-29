@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IsAotCompatible>true</IsAotCompatible>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+
+    <PackageId>Osc508</PackageId>
+    <Version>0.4.0</Version>
+    <Authors>Henry Catalini Smith</Authors>
+    <Description>OSC 508 for .NET. Make terminal programs accessible.</Description>
+    <PackageTags>accessibility;a11y;screen-reader;terminal;tui</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://osc508.github.io</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/osc508/dotnet</RepositoryUrl>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="../../README.md" Pack="true" PackagePath="/" />
+    <InternalsVisibleTo Include="Osc508.Tests" />
+  </ItemGroup>
+</Project>

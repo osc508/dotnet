@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/Osc508/Osc508.csproj" />
+  <Project Path="tests/Osc508.Tests/Osc508.Tests.csproj" />
+  <Project Path="examples/Menu/Menu.csproj" />
+</Solution>
