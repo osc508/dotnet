@@ -305,6 +305,10 @@ public sealed class Element(Role role, string? key = null)
     /// <summary>The element can't be used right now.</summary>
     public bool Disabled { get; set; }
 
+    /// <summary>Not exposed to what reads the tree, and neither is anything inside it. Leaving the element out does
+    /// the same, and sends less.</summary>
+    public bool Hidden { get; set; }
+
     /// <summary>The element has to be filled in.</summary>
     public bool Required { get; set; }
 

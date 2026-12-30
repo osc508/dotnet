@@ -80,6 +80,7 @@ internal sealed class Wired
         Pressed = element.Pressed;
         State("busy", element.Busy);
         State("disabled", element.Disabled);
+        State("hidden", element.Hidden);
         State("required", element.Required);
         State("invalid", element.Invalid);
         State("secret", element.Secret);
