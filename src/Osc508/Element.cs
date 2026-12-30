@@ -218,7 +218,36 @@ public readonly record struct Selection(int Anchor, int Focus)
 /// <param name="Row">The top row, from 0.</param>
 /// <param name="Cols">The width.</param>
 /// <param name="Rows">The height.</param>
-public readonly record struct Bounds(int Col, int Row, int Cols, int Rows);
+public readonly record struct Bounds(int Col, int Row, int Cols, int Rows)
+{
+    private bool HasCells => Cols > 0 && Rows > 0;
+
+    /// <summary>The part that's inside another rectangle, such as the screen or the pane that the element is in. It's
+    /// null if no cell of it is.</summary>
+    /// <param name="to">The rectangle to stay inside.</param>
+    public Bounds? Clip(Bounds to)
+    {
+        var (col, row) = (Math.Max(Col, to.Col), Math.Max(Row, to.Row));
+        var cols = Math.Min((long)Col + Cols, (long)to.Col + to.Cols) - col;
+        var rows = Math.Min((long)Row + Rows, (long)to.Row + to.Rows) - row;
+        return cols > 0 && rows > 0 ? new Bounds(col, row, (int)cols, (int)rows) : null;
+    }
+
+    /// <summary>The smallest rectangle around both, such as for a label and the field next to it. One without cells
+    /// doesn't count.</summary>
+    /// <param name="other">The other rectangle.</param>
+    public Bounds Union(Bounds other)
+    {
+        if (!other.HasCells)
+            return this;
+        if (!HasCells)
+            return other;
+        var (col, row) = (Math.Min(Col, other.Col), Math.Min(Row, other.Row));
+        var cols = Math.Max((long)Col + Cols, (long)other.Col + other.Cols) - col;
+        var rows = Math.Max((long)Row + Rows, (long)other.Row + other.Rows) - row;
+        return new Bounds(col, row, (int)Math.Min(cols, int.MaxValue), (int)Math.Min(rows, int.MaxValue));
+    }
+}
 
 /// <summary>One control and what's inside it (§7.3). Properties left out aren't sent.</summary>
 /// <param name="role">What the element is.</param>
