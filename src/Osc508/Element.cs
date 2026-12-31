@@ -385,6 +385,28 @@ public sealed class Element(Role role, string? key = null)
 
     /// <summary>What's inside the element.</summary>
     public IReadOnlyList<Element> Children { get; set; } = [];
+
+    /// <summary>Connects this text field to the list that it filters (§7.10). It sets the field's
+    /// <see cref="Controls"/> and <see cref="ActiveDescendant"/>, and <see cref="Expanded"/> if it's a combobox.
+    /// An item that isn't in the list doesn't count. The field and the list need keys.</summary>
+    /// <param name="list">The list, or null while it isn't showing.</param>
+    /// <param name="current">The key of the item that Enter would choose.</param>
+    /// <param name="atItem">Whether the user went to that item, such as with the arrow keys. It has to be false
+    /// again as soon as a key edits the text or moves the caret, because screen readers only echo typing while
+    /// the field has the focus.</param>
+    /// <returns>The key to use as the tree's <see cref="Tree.Focus"/>.</returns>
+    public string? ConnectList(Element? list, string? current, bool atItem)
+    {
+        if (Role == Role.Combobox) Expanded = list is not null;
+        Controls = list?.Key is { } key ? [key] : [];
+        if (current is null || list?.Shows(current) != true) current = null;
+        ActiveDescendant = atItem ? null : current;
+        return atItem && current is not null ? current : Key;
+    }
+
+    /// <summary>Whether something inside has the key, and isn't hidden.</summary>
+    private bool Shows(string key) =>
+        !Hidden && Children.Any(child => !child.Hidden && (child.Key == key || child.Shows(key)));
 }
 
 /// <summary>The part of the screen an inline program draws in (§7.5).</summary>
