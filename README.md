@@ -11,8 +11,8 @@ This library adds OSC 508 support to terminal programs written in C# and other
 what's on screen. It sends the terminal only what changed, sends the whole tree
 again when the terminal asks, and passes user actions, such as clicks, back to
 the program. It needs .NET 8 or later, has no dependencies, works with Native
-AOT, and isn't tied to a TUI framework. It follows [draft 0.3.25 of the
-spec](https://osc508.github.io/specification/0.3.25/).
+AOT, and isn't tied to a TUI framework. It follows [draft 0.3.26 of the
+spec](https://osc508.github.io/specification/0.3.26/).
 
 ```sh
 dotnet add package Osc508
