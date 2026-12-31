@@ -228,6 +228,11 @@ public readonly record struct Selection(int Anchor, int Focus)
     public static Selection FromIndexes(string value, int anchor, int focus) =>
         new(Text.CodePoints(value, anchor), Text.CodePoints(value, focus));
 
+    /// <summary>Converts the index of a caret, with nothing selected, into a .NET string.</summary>
+    /// <param name="value">The element's text.</param>
+    /// <param name="index">The index of the caret.</param>
+    public static Selection Caret(string value, int index) => FromIndexes(value, index, index);
+
     /// <summary>Converts to indexes into a .NET string.</summary>
     /// <param name="value">The element's text.</param>
     public (int Anchor, int Focus) ToIndexes(string value) => (Text.Index(value, Anchor), Text.Index(value, Focus));
