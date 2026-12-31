@@ -82,7 +82,6 @@ internal sealed class Wired
         HasPopup = element.HasPopup is { } popup ? Names.Of(popup) : null;
         State("busy", element.Busy);
         State("disabled", element.Disabled);
-        State("hidden", element.Hidden);
         State("required", element.Required);
         State("invalid", element.Invalid);
         State("secret", element.Secret);

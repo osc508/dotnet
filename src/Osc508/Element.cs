@@ -338,10 +338,6 @@ public sealed class Element(Role role, string? key = null)
     /// can have the focus (§7.3).</remarks>
     public bool Disabled { get; set; }
 
-    /// <summary>Not exposed to what reads the tree, and neither is anything inside it. Leaving the element out does
-    /// the same, and sends less.</summary>
-    public bool Hidden { get; set; }
-
     /// <summary>The element has to be filled in.</summary>
     /// <remarks>Only for a <c>checkbox</c>, <c>switch</c>, <c>radiogroup</c>, <c>textbox</c>, <c>searchbox</c>,
     /// <c>combobox</c>, <c>listbox</c>, <c>tree</c>, <c>spinbutton</c>, <c>gridcell</c>, <c>columnheader</c> or
@@ -441,9 +437,9 @@ public sealed class Element(Role role, string? key = null)
         return atItem && current is not null ? current : Key;
     }
 
-    /// <summary>Whether something inside has the key, and isn't hidden.</summary>
+    /// <summary>Whether something inside has the key.</summary>
     private bool Shows(string key) =>
-        !Hidden && Children.Any(child => !child.Hidden && (child.Key == key || child.Shows(key)));
+        Children.Any(child => child.Key == key || child.Shows(key));
 }
 
 /// <summary>The part of the screen an inline program draws in (§7.5).</summary>

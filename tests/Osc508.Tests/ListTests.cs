@@ -10,7 +10,6 @@ public class ListTests
         [
             new(Role.Option, "a"),
             new(Role.Group, "more") { Children = [new(Role.Option, "b")] },
-            new(Role.Option, "c") { Hidden = true },
         ],
     };
 
@@ -18,7 +17,6 @@ public class ListTests
     [InlineData(true, "a", false, "field", "a")]
     [InlineData(true, "a", true, "a", null)]
     [InlineData(true, "b", true, "b", null)]
-    [InlineData(true, "c", true, "field", null)]
     [InlineData(true, "gone", true, "field", null)]
     [InlineData(true, null, true, "field", null)]
     [InlineData(false, "a", true, "field", null)]
