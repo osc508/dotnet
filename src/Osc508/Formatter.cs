@@ -32,6 +32,8 @@ internal static class Formatter
             parts.Add(pressed ? "pressed=true" : "pressed=false");
         if (wired.Expanded is { } expanded)
             parts.Add(expanded ? "expanded" : "collapsed");
+        if (wired.HasPopup is { } popup)
+            parts.Add($"has_popup={popup}");
         parts.AddRange(wired.States.Where(state => state != "multiline"));
         if (wired.Level is { } level)
             parts.Add($"level={Names.Of(level)}");

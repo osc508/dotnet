@@ -23,6 +23,7 @@ internal sealed class Wired
     public Checked? Checked { get; }
     public bool? Expanded { get; }
     public bool? Pressed { get; }
+    public string? HasPopup { get; }
 
     /// <summary>The names of the states that are on, in the protocol's order.</summary>
     public List<string> States { get; } = [];
@@ -78,6 +79,7 @@ internal sealed class Wired
         Checked = element.Checked;
         Expanded = element.Expanded;
         Pressed = element.Pressed;
+        HasPopup = element.HasPopup is { } popup ? Names.Of(popup) : null;
         State("busy", element.Busy);
         State("disabled", element.Disabled);
         State("hidden", element.Hidden);
@@ -117,7 +119,8 @@ internal sealed class Wired
             .Add("selected", Selected)
             .Raw("checked", Checked is not { } value ? null : value == Osc508.Checked.Mixed ? "\"mixed\"" : value.ToString())
             .Add("expanded", Expanded)
-            .Add("pressed", Pressed);
+            .Add("pressed", Pressed)
+            .Add("has_popup", HasPopup);
         foreach (var state in States)
             json.Flag(state, true);
         return json

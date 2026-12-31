@@ -151,6 +151,7 @@ public class SharedTests
                     break;
                 case "expanded": element.Expanded = (bool?)value; break;
                 case "pressed": element.Pressed = (bool?)value; break;
+                case "has_popup": element.HasPopup = Enum.Parse<Popup>((string)value!, ignoreCase: true); break;
                 case "busy": element.Busy = (bool)value!; break;
                 case "disabled": element.Disabled = (bool)value!; break;
                 case "hidden": element.Hidden = (bool)value!; break;

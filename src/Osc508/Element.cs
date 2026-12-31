@@ -115,6 +115,25 @@ public enum ActionName
     SetSelection,
 }
 
+/// <summary>What an element opens (§7.3).</summary>
+public enum Popup
+{
+    /// <summary>A menu.</summary>
+    Menu,
+
+    /// <summary>A list to choose from.</summary>
+    Listbox,
+
+    /// <summary>A tree.</summary>
+    Tree,
+
+    /// <summary>A grid.</summary>
+    Grid,
+
+    /// <summary>A dialog.</summary>
+    Dialog,
+}
+
 /// <summary>How changes to an element are announced (§7.4).</summary>
 public enum Live
 {
@@ -170,6 +189,9 @@ public readonly record struct Checked
     public static Checked True => new(State.True);
 
     /// <summary>Some of what it stands for is checked.</summary>
+    /// <remarks>This is only for a <c>checkbox</c> or <c>menuitemcheckbox</c> that stands for several others, when only
+    /// some of them are checked (§7.3). Terminals take it for false on a <c>radio</c>, <c>menuitemradio</c> or
+    /// <c>switch</c>.</remarks>
     public static Checked Mixed => new(State.Mixed);
 
     /// <summary>Converts a <see cref="bool"/>.</summary>
@@ -299,10 +321,21 @@ public sealed class Element(Role role, string? key = null)
     /// <summary>Whether a toggle button is pressed. Left out for other buttons.</summary>
     public bool? Pressed { get; set; }
 
+    /// <summary>What the element opens, such as a menu for a button that opens one. Left out for one that doesn't open
+    /// anything of the kind.</summary>
+    /// <remarks><see cref="Expanded"/> says whether that's open now.</remarks>
+    public Popup? HasPopup { get; set; }
+
     /// <summary>The element is still changing.</summary>
     public bool Busy { get; set; }
 
     /// <summary>The element can't be used right now.</summary>
+    /// <remarks>Only for a <c>button</c>, <c>link</c>, <c>checkbox</c>, <c>switch</c>, <c>radio</c>, <c>radiogroup</c>,
+    /// <c>textbox</c>, <c>searchbox</c>, <c>combobox</c>, <c>listbox</c>, <c>option</c>, <c>slider</c>,
+    /// <c>spinbutton</c>, <c>scrollbar</c>, <c>menu</c>, <c>menubar</c>, <c>menuitem</c>, <c>menuitemcheckbox</c>,
+    /// <c>menuitemradio</c>, <c>tablist</c>, <c>tab</c>, <c>tree</c>, <c>treeitem</c>, <c>grid</c>, <c>row</c>,
+    /// <c>gridcell</c>, <c>columnheader</c>, <c>rowheader</c>, <c>group</c>, <c>toolbar</c>, or a <c>separator</c> that
+    /// can have the focus (§7.3).</remarks>
     public bool Disabled { get; set; }
 
     /// <summary>Not exposed to what reads the tree, and neither is anything inside it. Leaving the element out does
@@ -310,6 +343,10 @@ public sealed class Element(Role role, string? key = null)
     public bool Hidden { get; set; }
 
     /// <summary>The element has to be filled in.</summary>
+    /// <remarks>Only for a <c>checkbox</c>, <c>switch</c>, <c>radiogroup</c>, <c>textbox</c>, <c>searchbox</c>,
+    /// <c>combobox</c>, <c>listbox</c>, <c>tree</c>, <c>spinbutton</c>, <c>gridcell</c>, <c>columnheader</c> or
+    /// <c>rowheader</c> (§7.3). A choice between radio buttons is required as a whole, so set it on the
+    /// <c>radiogroup</c> and not on each <c>radio</c>.</remarks>
     public bool Required { get; set; }
 
     /// <summary>What's filled in isn't valid.</summary>
