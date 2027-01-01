@@ -134,6 +134,16 @@ public enum Popup
     Dialog,
 }
 
+/// <summary>Which way an element runs (§7.3).</summary>
+public enum Orientation
+{
+    /// <summary>From side to side.</summary>
+    Horizontal,
+
+    /// <summary>Up and down.</summary>
+    Vertical,
+}
+
 /// <summary>How changes to an element are announced (§7.4).</summary>
 public enum Live
 {
@@ -330,6 +340,13 @@ public sealed class Element(Role role, string? key = null)
     /// anything of the kind.</summary>
     /// <remarks><see cref="Expanded"/> says whether that's open now.</remarks>
     public Popup? HasPopup { get; set; }
+
+    /// <summary>Which way the element runs, if that isn't the usual way for its role. It tells people which arrow keys
+    /// to press.</summary>
+    /// <remarks>A <c>slider</c>, <c>tablist</c>, <c>toolbar</c>, <c>menubar</c> and <c>separator</c> are usually
+    /// horizontal. A <c>scrollbar</c>, <c>listbox</c>, <c>menu</c> and <c>tree</c> are usually vertical, and a
+    /// <c>radiogroup</c> has no usual way. Other roles can't have it (§7.3).</remarks>
+    public Orientation? Orientation { get; set; }
 
     /// <summary>The element is still changing.</summary>
     public bool Busy { get; set; }

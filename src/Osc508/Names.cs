@@ -7,6 +7,7 @@ internal static class Names
 {
     private static readonly string[] Roles = Lower<Role>();
     private static readonly string[] Popups = Lower<Popup>();
+    private static readonly string[] Orientations = Lower<Orientation>();
     private static readonly string[] Lives = Lower<Live>();
     private static readonly string[] Priorities = Lower<Priority>();
     private static readonly string[] Presentations = Lower<Presentation>();
@@ -28,6 +29,8 @@ internal static class Names
     public static string Of(Presentation presentation) => At(Presentations, (int)presentation) ?? Presentations[0];
 
     public static string? Of(Popup popup) => At(Popups, (int)popup);
+
+    public static string? Of(Orientation orientation) => At(Orientations, (int)orientation);
 
     public static string? Of(ActionName action) => At(Actions, (int)action - 1);
 

@@ -34,6 +34,8 @@ internal static class Formatter
             parts.Add(expanded ? "expanded" : "collapsed");
         if (wired.HasPopup is { } popup)
             parts.Add($"has_popup={popup}");
+        if (wired.Orientation is { } orientation)
+            parts.Add($"orientation={orientation}");
         parts.AddRange(wired.States.Where(state => state != "multiline"));
         if (wired.Level is { } level)
             parts.Add($"level={Names.Of(level)}");
