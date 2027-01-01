@@ -6,7 +6,7 @@
     <AnalysisLevel>latest-recommended</AnalysisLevel>
 
     <PackageId>Osc508</PackageId>
-    <Version>0.5.0</Version>
+    <Version>0.5.1</Version>
     <Authors>Henry Catalini Smith</Authors>
     <Description>OSC 508 for .NET. Make terminal programs accessible.</Description>
     <PackageTags>accessibility;a11y;screen-reader;terminal;tui</PackageTags>
